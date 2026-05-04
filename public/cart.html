@@ -395,8 +395,8 @@
 
 <script src="/js/cart.js" defer></script>
 <script>
-  document.addEventListener('DOMContentLoaded', renderCart);
-  window.addEventListener('storage', renderCart);
+  document.addEventListener('DOMContentLoaded', () => renderCart());
+  window.addEventListener('storage', () => renderCart());
 </script>
 
 </body>

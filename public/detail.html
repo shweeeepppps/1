@@ -420,9 +420,8 @@
 
   // Afficher le produit
   function renderProduct(product) {
-    const images = product.images && product.images.length > 0 
-      ? product.images 
-      : (product.image ? [product.image] : []);
+    // Prioritize local image over external images array
+    const images = product.image ? [product.image] : (product.images && product.images.length > 0 ? product.images : []);
 
     const description = stripHtml(product.description || '');
 
@@ -460,13 +459,6 @@
           ${stockHtml}
         </div>
 
-        <div class="description-section">
-          <h3>Description</h3>
-          <div style="white-space: pre-wrap; line-height: 1.8; color: #c8c8c8;">
-            ${description.replace(/• /g, '<br>• ').replace(/\n\n/g, '</p><p>')}
-          </div>
-        </div>
-
         <div class="cta-buttons">
           <button class="btn-primary" onclick="addCurrentProductToCart()">
             🛒 Ajouter au panier
@@ -474,6 +466,13 @@
           <button class="btn-secondary" onclick="contactWhatsApp('${product.name.replace(/'/g, "\\'")}', ${product.price})">
             💬 Nous contacter
           </button>
+        </div>
+
+        <div class="description-section">
+          <h3>Description</h3>
+          <div style="white-space: pre-wrap; line-height: 1.8; color: #c8c8c8;">
+            ${description.replace(/• /g, '<br>• ').replace(/\n\n/g, '</p><p>')}
+          </div>
         </div>
       </div>
     `;

@@ -9,14 +9,15 @@ const CART_KEY = 'labourgeoise_cart';
  * Add product to cart or increase quantity if already in cart
  */
 function addToCart(product) {
-  // Ensure product has necessary fields
-  if (!product.id || !product.nameShort || !product.price) {
+  if (!product || !product.id || product.price === undefined || product.price === null) {
     console.error('Invalid product:', product);
     return;
   }
 
   const cart = getCart();
   const existingItem = cart.find(item => item.id === product.id);
+  const itemImage = product.image || (Array.isArray(product.images) && product.images[0]) || '';
+  const itemNameShort = product.nameShort || product.name || '';
 
   if (existingItem) {
     existingItem.quantity += 1;
@@ -24,9 +25,9 @@ function addToCart(product) {
     cart.push({
       id: product.id,
       name: product.name || '',
-      nameShort: product.nameShort || '',
+      nameShort: itemNameShort,
       price: product.price,
-      image: product.image || '',
+      image: itemImage,
       category: product.category || '',
       catFr: product.catFr || '',
       quantity: 1,
@@ -236,13 +237,17 @@ function clearCart() {
   }
 }
 
-// Initialize cart badge on page load
-document.addEventListener('DOMContentLoaded', updateCartBadge);
+// Initialize cart badge and render cart on page load
+document.addEventListener('DOMContentLoaded', () => {
+  updateCartBadge();
+  renderCart();
+});
 
-// Update badge when cart is modified (from other tabs)
+// Update badge and cart when storage is modified in other tabs
 window.addEventListener('storage', (e) => {
   if (e.key === CART_KEY) {
     updateCartBadge();
+    renderCart();
   }
 });
 
