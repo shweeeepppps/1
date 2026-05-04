@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover"/>
+  <meta name="theme-color" content="#C9A84C"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="format-detection" content="telephone=no"/>
+  <title>La Bourgeoise® — Haute Chocolaterie Belge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <svg class="loader-logo" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" 
+        font-family="Cinzel" font-size="18" fill="#C9A84C" letter-spacing="4">LA BOURGEOISE</text>
+    </svg>
+    <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-left">
+    <a href="#" class="nav-link">Boutique</a>
+    <a href="/products" class="nav-link">Produits</a>
+  </div>
+  <a href="#" class="nav-logo">
+    <span class="logo-main">La Bourgeoise</span>
+    <span class="logo-sub">® Chocolaterie Belge · Casablanca</span>
+  </a>
+  <div class="nav-right">
+    <a href="#services" class="nav-link">Savoir-Faire</a>
+    <a href="/cart" class="nav-link" style="position: relative;">
+      🛒 Panier
+      <span id="cartBadge" class="cart-badge" style="position: absolute; top: -8px; right: -12px; background: #d4af37; color: #0f0e0e; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700;">0</span>
+    </a>
+    <a href="https://wa.me/2120659601717" class="nav-link nav-cta">Commander</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-grain"></div>
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-pretitle">
+      <span class="pretitle-line"></span>
+      Haute Chocolaterie Belge · Casablanca
+      <span class="pretitle-line"></span>
+    </p>
+    <h1 class="hero-title">
+      <span class="title-line">L'Art</span>
+      <span class="title-line italic">d'Offrir</span>
+    </h1>
+    <p class="hero-desc">Chocolats belges artisanaux, roses naturelles & dattes Majhool Premium — chaque coffret, une déclaration de raffinement.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Découvrir la Collection</a>
+      <a href="https://www.canva.com/design/DAF5_TmXQV8/view" target="_blank" class="btn-ghost">Catalogue PDF</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-text">Défiler</div>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-badge">
+    <svg viewBox="0 0 100 100" class="badge-svg">
+      <path id="badgePath" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
+      <text font-size="10.5" fill="#C9A84C" font-family="Cinzel" letter-spacing="2">
+        <textPath href="#badgePath">DEPUIS 2018 · CASABLANCA · MAROC ·</textPath>
+      </text>
+    </svg>
+    <div class="badge-center">LB</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>✦ Chocolat Belge</span><span>✦ Roses Naturelles</span><span>✦ Dattes Majhool Premium</span><span>✦ Livraison Casablanca & Rabat</span><span>✦ Coffrets Personnalisés</span><span>✦ +30 Saveurs</span>
+    <span>✦ Chocolat Belge</span><span>✦ Roses Naturelles</span><span>✦ Dattes Majhool Premium</span><span>✦ Livraison Casablanca & Rabat</span><span>✦ Coffrets Personnalisés</span><span>✦ +30 Saveurs</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-label">— Nouvelle Collection</div>
+  <div class="section-header">
+    <h2 class="section-title">Découvrir la<br/><em>Nouvelle Collection</em></h2>
+    <p class="section-sub">Les 4 derniers produits · De 299 à 2 499 DH</p>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filters" id="filters" style="display:none;">
+    <button class="filter-btn active" data-cat="all">Tout</button>
+    <button class="filter-btn" data-cat="مجموعة">Coffrets Mixtes</button>
+    <button class="filter-btn" data-cat="شوكولاتة">Chocolaterie</button>
+    <button class="filter-btn" data-cat="هدايا">Art d'Offrir</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <div class="loading-state"><div class="spinner"></div><span>Chargement…</span></div>
+  </div>
+
+  <div style="text-align:center;margin-top:2rem;">
+    <a href="/products" class="btn-primary">Voir toute la collection →</a>
+  </div>
+</section>
+
+<!-- SAVOIR-FAIRE -->
+<section class="section section-dark" id="services">
+  <div class="section-label light">— Notre Savoir-Faire</div>
+  <div class="sf-grid">
+    <div class="sf-text">
+      <h2 class="section-title light">L'Excellence<br/><em>à chaque détail</em></h2>
+      <p class="sf-desc">Fondée en 2018, La Bourgeoise by Classy Rose est la première marque déposée de Flowerbox au Maroc. Aujourd'hui, notre chocolaterie belge artisanale propose +30 sortes de chocolats et 20 variétés de dattes Majhool Premium Jumbo de Tafilalte.</p>
+      <div class="sf-features">
+        <div class="sf-feat"><span class="feat-icon">◈</span><div><strong>100% Beurre de Cacao</strong><span>Matière première 100% importée</span></div></div>
+        <div class="sf-feat"><span class="feat-icon">◈</span><div><strong>Fait Main</strong><span>Confectionné par nos chefs chocolatiers</span></div></div>
+        <div class="sf-feat"><span class="feat-icon">◈</span><div><strong>+30 Saveurs</strong><span>Praliné, Ganache, Guanduja, Croustillant…</span></div></div>
+        <div class="sf-feat"><span class="feat-icon">◈</span><div><strong>Livraison Premium</strong><span>Casablanca & Rabat · Emballage luxe</span></div></div>
+      </div>
+      <a href="tel:0659601717" class="btn-primary">+212 659 601 717</a>
+    </div>
+    <div class="sf-visual">
+      <div class="sf-card c1"><span>🍫</span><strong>Chocolat Belge</strong><em>Artisanal</em></div>
+      <div class="sf-card c2"><span>🌹</span><strong>Roses Naturelles</strong><em>Fraîches</em></div>
+      <div class="sf-card c3"><span>🌴</span><strong>Dattes Majhool</strong><em>Premium Jumbo</em></div>
+      <div class="sf-card c4"><span>🎁</span><strong>Personnalisation</strong><em>Sur mesure</em></div>
+      <div class="sf-numbers">
+        <div class="sf-num"><strong>+500</strong><span>Clients</span></div>
+        <div class="sf-num"><strong>2018</strong><span>Fondée</span></div>
+        <div class="sf-num"><strong>+30</strong><span>Saveurs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-cream" id="temoignages">
+  <div class="section-label">— Témoignages</div>
+  <h2 class="section-title centered">Ce que disent<br/><em>nos clients</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <p>"De la haute chocolaterie — une boîte prestige de 28 pièces avec différents goûts. J'ai adoré leur concept, qualité et professionnalisme exceptionnels."</p>
+      <div class="t-author"><strong>Amina</strong> · Casablanca</div>
+    </div>
+    <div class="testimonial featured">
+      <div class="t-stars">★★★★★</div>
+      <p>"Des coffrets tout simplement magnifiques avec de belles roses et du bon chocolat belge. Service irréprochable, le propriétaire aux petits soins. Je recommande!"</p>
+      <div class="t-author"><strong>Lahrach Ghita</strong> · Casablanca</div>
+    </div>
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <p>"J'ai été fascinée par chaque détail — la décoration superbe, la rapidité du service, et ces fameux chocolats… c'était excellent!"</p>
+      <div class="t-author"><strong>Meryam</strong> · Casablanca</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALISATION -->
+<section class="section" id="localisation">
+  <div class="section-label">— Nous Trouver</div>
+  <div class="section-header">
+    <h2 class="section-title">Notre Boutique<br/><em>à Casablanca</em></h2>
+    <p class="section-sub">13, Boulevard Zerktouni, Rue Soulaimane Azmi</p>
+  </div>
+  
+  <div style="display: flex; gap: 2rem; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+    <div style="flex: 1; min-width: 300px;">
+      <iframe src="https://maps.google.com/maps?q=13%20Boulevard%20Zerktouni%20Rue%20Soulaimane%20Azmi%20Casablanca&t=m&z=16&output=embed&iwloc=near" width="100%" height="400" style="border: 2px solid #C9A84C; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <div style="flex: 1; min-width: 300px; padding: 2rem; background: rgba(201, 168, 76, 0.05); border-left: 3px solid #C9A84C; border-radius: 8px;">
+      <h3 style="font-family: 'Cinzel'; font-size: 1.5rem; color: #C9A84C; margin-bottom: 1rem;">Informations de Visite</h3>
+      <p style="margin: 0.75rem 0; line-height: 1.6;">
+        <strong style="color: #C9A84C;">Adresse:</strong><br/>
+        13, Boulevard Zerktouni<br/>
+        Rue Soulaimane Azmi<br/>
+        Casablanca, Maroc
+      </p>
+      <p style="margin: 1rem 0; line-height: 1.6;">
+        <strong style="color: #C9A84C;">Horaires:</strong><br/>
+        Lun–Ven · 10h30–13h / 14h30–19h<br/>
+        Samedi · 10h30–19h<br/>
+        Dimanche · Fermé
+      </p>
+      <p style="margin: 1rem 0; line-height: 1.6;">
+        <strong style="color: #C9A84C;">Contact:</strong><br/>
+        <a href="tel:+2120659601717" style="color: #C9A84C; text-decoration: none;">+212 659 601 717</a><br/>
+        <a href="https://wa.me/2120659601717" style="color: #C9A84C; text-decoration: none;">WhatsApp</a>
+      </p>
+      <a href="https://maps.app.goo.gl/EQuuTxCkFsX7dPzM6" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 1rem;">Voir sur Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">La Bourgeoise®</span>
+      <p>13, Boulevard Zerktouni, Rue Soulaimane Azmi<br/>Casablanca, Maroc</p>
+    </div>
+    <div class="footer-links">
+      <strong>Contact</strong>
+      <a href="tel:+2120659601717">+212 659 601 717</a>
+      <a href="https://wa.me/2120659601717">WhatsApp</a>
+      <a href="mailto:Labourgeoisebyclassy@gmail.com">Email</a>
+    </div>
+    <div class="footer-links">
+      <strong>Horaires</strong>
+      <span>Lun–Ven · 10h30–13h / 14h30–19h</span>
+      <span>Samedi · 10h30–19h</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 La Bourgeoise® Chocolaterie · Tous droits réservés</span>
+    <span>Fait avec ❤ au Maroc 🇲🇦</span>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderOverlay">
+  <div class="order-modal" id="orderModal">
+    <button class="modal-close" onclick="closeOrderModal()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+
+    <div class="modal-product-bar" id="modalBar"></div>
+
+    <!-- STEP 1: PAYMENT CHOICE -->
+    <div class="modal-step" id="step1">
+      <p class="modal-eyebrow">Mode de paiement</p>
+      <h3 class="modal-title">Comment souhaitez-vous régler ?</h3>
+      <div class="payment-options">
+        <button class="pay-option" onclick="selectPayment('cod')">
+          <div class="pay-icon">💵</div>
+          <div class="pay-info">
+            <strong>Paiement à la livraison</strong>
+            <span>Payez en cash à la réception</span>
+          </div>
+          <div class="pay-radio" id="radio-cod"></div>
+        </button>
+        <button class="pay-option" onclick="selectPayment('online')">
+          <div class="pay-icon">💳</div>
+          <div class="pay-info">
+            <strong>Paiement en ligne</strong>
+            <span>Carte bancaire sécurisée — Payzone</span>
+          </div>
+          <div class="pay-radio" id="radio-online"></div>
+        </button>
+      </div>
+      <button class="btn-primary full" onclick="goStep(2)" id="step1Next" disabled>Continuer →</button>
+    </div>
+
+    <!-- STEP 2: INFO FORM -->
+    <div class="modal-step hidden" id="step2">
+      <p class="modal-eyebrow">Vos coordonnées</p>
+      <h3 class="modal-title">Informations de livraison</h3>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <input type="hidden" id="orderProductId" name="productId"/>
+        <input type="hidden" id="orderProductName" name="productName"/>
+        <input type="hidden" id="orderProductPrice" name="productPrice"/>
+        <input type="hidden" id="paymentMethod" name="paymentMethod"/>
+        <div class="form-row">
+          <div class="field">
+            <label>Prénom</label>
+            <input type="text" name="firstName" placeholder="Votre prénom" required/>
+          </div>
+          <div class="field">
+            <label>Nom</label>
+            <input type="text" name="lastName" placeholder="Votre nom" required/>
+          </div>
+        </div>
+        <div class="field">
+          <label>Téléphone</label>
+          <input type="tel" name="phone" placeholder="06 XX XX XX XX" required/>
+        </div>
+        <div class="field">
+          <label>Adresse</label>
+          <input type="text" name="address" placeholder="Rue, quartier, numéro…" required/>
+        </div>
+        <div class="field">
+          <label>Ville</label>
+          <select name="city" required>
+            <option value="">Choisir la ville</option>
+            <option>Casablanca</option><option>Rabat</option><option>Marrakech</option>
+            <option>Fès</option><option>Agadir</option><option>Tanger</option>
+            <option>Meknès</option><option>Settat</option><option>Kénitra</option><option>Oujda</option>
+          </select>
+        </div>
+        <div class="field" id="noteField">
+          <label>Note (optionnel)</label>
+          <input type="text" name="note" placeholder="Message cadeau, instructions…"/>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost-sm" onclick="goStep(1)">← Retour</button>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span id="submitLabel">Confirmer la commande</span>
+            <div class="btn-spinner hidden" id="btnSpinner"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 3: ONLINE PAYMENT -->
+    <div class="modal-step hidden" id="step3">
+      <p class="modal-eyebrow">Paiement sécurisé</p>
+      <h3 class="modal-title">Redirection Payzone</h3>
+      <div class="payzone-box">
+        <div class="payzone-logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#1a3a6b"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">PAY</text></svg>
+          <strong>Payzone Secure</strong>
+        </div>
+        <p class="payzone-desc">Vous allez être redirigé vers la page de paiement sécurisée Payzone. Votre commande sera confirmée après validation du paiement.</p>
+        <div class="payzone-amount" id="payzoneAmount"></div>
+        <div class="payzone-security">
+          <span>🔒 Paiement 100% sécurisé SSL</span>
+          <span>Visa · Mastercard · CIH · Attijari</span>
+        </div>
+        <button class="btn-primary full" onclick="redirectPayzone()" id="payzoneBtn">
+          Payer maintenant →
+        </button>
+        <button class="btn-ghost-sm" onclick="goStep(2)" style="margin-top:.75rem;width:100%;justify-content:center">← Modifier les infos</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: SUCCESS -->
+    <div class="modal-step hidden" id="step4">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h3>Commande Confirmée !</h3>
+        <p id="successMsg">Merci ! Nous vous contacterons très prochainement pour confirmer votre livraison.</p>
+        <button class="btn-primary" onclick="closeOrderModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/2120659601717" class="whatsapp-float" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+  </svg>
+</a>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

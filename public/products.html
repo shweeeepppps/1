@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover"/>
+  <meta name="theme-color" content="#C9A84C"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="format-detection" content="telephone=no"/>
+  <title>Nos Produits — La Bourgeoise®</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: linear-gradient(135deg, #0f0e0e 0%, #1a1816 100%);
+      color: #e8e8e8;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: rgba(15, 14, 14, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #d4af37;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e8e8e8;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #d4af37;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #a8a8a8;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ─── FILTERS ─── */
+    .filters {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.5rem;
+      border: 1px solid #d4af37;
+      background: transparent;
+      color: #d4af37;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #d4af37;
+      color: #0f0e0e;
+    }
+
+    /* ─── PRODUCTS GRID ─── */
+    .products-container {
+      max-width: 1400px;
+      margin: 3rem auto 0;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      min-height: 60vh;
+    }
+
+    .product-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(212, 175, 55, 0.02) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product-card:hover {
+      border-color: #d4af37;
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(212, 175, 55, 0.15);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 250px;
+      background: rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(15, 14, 14, 0.5) 100%);
+      pointer-events: none;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #d4af37;
+      color: #0f0e0e;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-category {
+      font-size: 0.75rem;
+      color: #d4af37;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .product-description {
+      font-size: 0.85rem;
+      color: #a8a8a8;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #d4af37;
+    }
+
+    .product-old-price {
+      font-size: 0.8rem;
+      color: #666;
+      text-decoration: line-through;
+      margin-right: 0.5rem;
+    }
+
+    .btn-add {
+      padding: 0.6rem 1.2rem;
+      background: #d4af37;
+      color: #0f0e0e;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-add:hover {
+      background: #e8c547;
+      transform: scale(1.05);
+    }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #a8a8a8;
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: rgba(15, 14, 14, 0.95);
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 2rem;
+      text-align: center;
+      color: #a8a8a8;
+      margin-top: 4rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .products-container {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        justify-content: flex-start;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-content">
+    <a href="/" class="logo">La Bourgeoise®</a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/products" style="color: #d4af37; font-weight: 600;">Produits</a>
+      <a href="/cart" style="position: relative;">
+        🛒 Panier
+        <span id="cartBadge" style="position: absolute; top: -8px; right: -12px; background: #d4af37; color: #0f0e0e; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700;">0</span>
+      </a>
+      <a href="mailto:contact@labourgeoise.ma">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Notre Collection</h1>
+  <p>Découvrez nos créations artisanales de chocolaterie belge, dattes Majhool premium et arrangements floraux luxueux.</p>
+</section>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter-btn active" onclick="filterProducts('all')">Tous les produits</button>
+  <button class="filter-btn" onclick="filterProducts('Coffrets')">Coffrets</button>
+  <button class="filter-btn" onclick="filterProducts('Chocolat')">Chocolaterie</button>
+  <button class="filter-btn" onclick="filterProducts('Fleurs')">Fleurs</button>
+</div>
+
+<!-- PRODUCTS GRID -->
+<div class="products-container" id="productsGrid"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 La Bourgeoise® — Haute Chocolaterie Belge · Casablanca</p>
+</footer>
+
+<script src="/js/cart.js" defer></script>
+<script>
+  let allProducts = [];
+  let currentFilter = 'all';
+
+  // Supprimer les balises HTML
+  function stripHtml(html) {
+    if (!html) return '';
+    return html.replace(/<[^>]*>/g, '').replace(/\\n/g, ' ').replace(/\r/g, '').trim();
+  }
+
+  // Charger les produits
+  async function loadProducts() {
+    try {
+      const res = await fetch('/api/products');
+      allProducts = await res.json();
+      renderProducts();
+    } catch (err) {
+      console.error('Erreur lors du chargement des produits:', err);
+      document.getElementById('productsGrid').innerHTML = 
+        '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>Impossible de charger les produits</p></div>';
+    }
+  }
+
+  // Filtrer les produits
+  function filterProducts(category) {
+    currentFilter = category;
+    
+    // Mettre à jour les boutons actifs
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+
+    renderProducts();
+  }
+
+  // Afficher les produits
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    
+    let filtered = allProducts;
+    if (currentFilter !== 'all') {
+      filtered = allProducts.filter(p => 
+        p.category?.includes(currentFilter) || 
+        p.name?.includes(currentFilter) ||
+        p.catFr?.includes(currentFilter)
+      );
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1/-1;">
+          <div class="empty-state-icon">🔍</div>
+          <p>Aucun produit trouvé dans cette catégorie</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(product => `
+      <div class="product-card">
+        <div class="product-image">
+          ${product.image ? `<img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'">` : ''}
+          ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+        </div>
+        <div class="product-info">
+          <div class="product-category">${product.catFr || product.category || 'Divers'}</div>
+          <div class="product-name">${product.name}</div>
+          <div class="product-description">${stripHtml(product.description || '').substring(0, 80)}...</div>
+          <div class="product-footer">
+            <div class="product-price">
+              ${product.oldPrice ? `<span class="product-old-price">${product.oldPrice} DH</span>` : ''}
+              ${product.price} DH
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}); return false;" class="btn-add" style="flex: 1; text-decoration:none; display:inline-block; background: #d4af37; color: #0f0e0e; padding: 0.6rem 1rem; border-radius: 4px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s;">
+                🛒 Ajouter
+              </button>
+              <a href="/detail?id=${product.id}" class="btn-add" style="flex: 1; text-decoration:none; display:flex; align-items: center; justify-content: center; background: transparent; border: 1px solid #d4af37; color: #d4af37; padding: 0.6rem 1rem; border-radius: 4px; font-weight: 600; transition: all 0.3s;">
+                📖
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Initialiser
+  document.addEventListener('DOMContentLoaded', () => {
+    loadProducts();
+    updateCartBadge();
+  });
+
+  window.addEventListener('cartUpdated', updateCartBadge);
+</script>
+
+</body>
+</html>

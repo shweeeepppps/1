@@ -1,0 +1,28 @@
+{
+  "Casablanca": {
+    "Medina (Ancienne Ville)": 0,
+    "Anfa": 20,
+    "Mers Sultan": 15,
+    "Sidi Maarouf": 25,
+    "Gauthier": 20,
+    "Palmier": 15,
+    "Ben Karrich": 30,
+    "Fes": 25,
+    "Derb Sultan": 0,
+    "Sidi Bernoussi": 0,
+    "Ain Chock": 0,
+    "Hay Hassani": 0,
+    "Autre quartier Casa": 0
+  },
+  "Rabat": {
+    "Medina": 0,
+    "Agdal": 25,
+    "Souissi": 20,
+    "Ocean": 30,
+    "Takadoum": 15,
+    "Hassan": 20,
+    "Salé": 0,
+    "Yacoub El Mansour": 0,
+    "Autre quartier Rabat": 0
+  }
+}
